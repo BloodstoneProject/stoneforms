@@ -126,7 +126,7 @@ export async function POST(request: Request) {
     const client = new Anthropic()
 
     const response = await client.messages.create({
-      model: 'claude-opus-4-8',
+      model: 'claude-opus-5-5',
       max_tokens: 16000,
       system,
       messages: [
@@ -137,6 +137,10 @@ export async function POST(request: Request) {
       ],
       output_config: {
         format: { type: 'json_schema', schema: SCHEMA },
+        // Opus 5.5 always thinks (adaptive); Opus 4.8 did not think when
+        // `thinking` was omitted. Low effort keeps this interactive builder
+        // step close to its old latency; the reply is read by block type below.
+        effort: 'low',
       },
     })
 
